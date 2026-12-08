@@ -4,7 +4,7 @@
 # exactly what it was built from; Dependabot proposes the updates, moving the
 # digest and the tag together. Node's major version is the runtime image's
 # (nodejs-24-minimal): change both together.
-FROM --platform=$BUILDPLATFORM node:24.22.2-slim@sha256:c86ecead9e55a5210ac1727de38a4ca840bf03dcaf34dc9749addbf383b1920c AS build
+FROM --platform=$BUILDPLATFORM node:24.23.0-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS build
 WORKDIR /src
 COPY package.json package-lock.json ./
 RUN npm ci
