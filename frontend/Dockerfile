@@ -11,7 +11,7 @@ RUN npm ci
 COPY . .
 RUN npm run build
 
-FROM registry.access.redhat.com/ubi9/nodejs-24-minimal:1793614965@sha256:da724df0db4baceb0b89ebdc160dfe330fe3b215925742ee9e65efdfc6038850
+FROM registry.access.redhat.com/ubi9/nodejs-24-minimal:1797941204@sha256:522a85c15cb679ea627a08b2ece28cd23fb8764f424dee3a9c009a04a452929b
 WORKDIR /app
 # The standalone bundle does not include static assets; copy them next to it.
 COPY --from=build /src/.next/standalone ./
