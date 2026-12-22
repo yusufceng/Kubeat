@@ -15,7 +15,7 @@ ARG TARGETARCH
 # modernc.org/sqlite is pure Go, so the binary is static.
 RUN CGO_ENABLED=0 GOOS=${TARGETOS} GOARCH=${TARGETARCH} go build -trimpath -ldflags "-s -w -X main.version=${VERSION}" -o /out/server ./cmd/server
 
-FROM registry.access.redhat.com/ubi9/ubi-minimal:1793579023@sha256:dfa0eb04abc59221544e74862432496add1f491f915c9b531880f91affc0e12c
+FROM registry.access.redhat.com/ubi9/ubi-minimal:1797914244@sha256:86638b0af48c43458a1f8ea850d0847137359b95d0db1615672affd49bf4e88b
 COPY --from=build /out/server /usr/local/bin/server
 # OpenShift runs the container with an arbitrary UID in group 0, so the data
 # directory is owned by group 0 and group-writable.
